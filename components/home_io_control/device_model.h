@@ -10,6 +10,7 @@
 /// proto_device_kinds.h; the per-(type, subtype) names and flags live in the table in
 /// device_types.h.
 
+#include "press_watch.h"
 #include "proto_codecs.h"
 #include "proto_constants.h"
 #include "device_features.h"
@@ -470,6 +471,7 @@ struct IoDevice {
                                         ///< flag is set the device is unknown, and an unknown device gets the one
                                         ///< re-send (ADR 0139). RAM only.
   OptimisticState optimistic{};         ///< Hub-side predictions; see OptimisticState. Never observation.
+  PressWatch press_watch{};             ///< The last press of a one-button remote on a gate or garage door.
   float temperature_range_min_c{
       HEATING_TEMPERATURE_RANGE_MIN_C};  ///< Lower end of the temperature encoding range of a heater that
                                          ///< carries a temperature in its main parameter (YAML `min_temperature:`).

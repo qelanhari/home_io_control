@@ -230,8 +230,12 @@ void IOHomeCover::on_device_update_(const IoDevice &dev) {
     this->tilt = detail::whole_percent(eff_tilt) / 100.0F;
   }
 
+  float withheld_target = UNKNOWN_POSITION;
   // Determine movement direction for the HA UI animation
-  if (eff_stopped) {
+  if (dev.press_watch.held() && dev.optimistic.target != UNKNOWN_POSITION) {
+    // The position beside the prediction is not to be believed yet, so only the predicted end counts.
+    this->current_operation = operation_toward_end(invert, dev.optimistic.target);
+  } else if (eff_stopped) {
     this->current_operation = cover::COVER_OPERATION_IDLE;
   } else if (eff_target != UNKNOWN_POSITION && dev.position != UNKNOWN_POSITION && eff_target != dev.position) {
     // Travelling toward a target we can see, from a position we can see.
@@ -243,8 +247,12 @@ void IOHomeCover::on_device_update_(const IoDevice &dev) {
     // The last position we *did* see is enough to say which way the device is going, and
     // `this->position` keeps displaying that value meanwhile rather than blanking, because the
     // assignment above is skipped for an unknown reading.
-    this->current_operation = operation_with_withheld_position(
-        invert, previous_io_position, eff_target, dev.optimistic.target != UNKNOWN_POSITION, previous_operation);
+    // A target repeated by a second report is no leftover of the command before: a gate closing from a stop on the way.
+    const bool sure = dev.optimistic.target != UNKNOWN_POSITION || 
+        (eff_target == this->withheld_target_ && dev.last_status != this->withheld_status_ms_);
+    this->current_operation =
+        operation_with_withheld_position(invert, previous_io_position, eff_target, sure, previous_operation);
+    withheld_target = dev.target;
   } else if (dev.position != UNKNOWN_POSITION) {
     // Either no target at all, or a target equal to the current position while the device says it
     // is moving. The second case is not a standstill: a device flags itself moving while still
@@ -254,6 +262,8 @@ void IOHomeCover::on_device_update_(const IoDevice &dev) {
     this->current_operation = this->infer_operation_from_position_delta_(invert, dev.position);
   }
 
+  this->withheld_target_ = withheld_target;
+  this->withheld_status_ms_ = dev.last_status;
   if (dev.position != UNKNOWN_POSITION) {
     this->last_io_position_ = dev.position;
   } else {

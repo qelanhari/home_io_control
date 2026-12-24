@@ -485,6 +485,9 @@ static constexpr uint8_t CMD_SERVICE_STATUS_ACK = 0xF3;  ///< No description ava
                                                          ///< a hedge. Never observed in our corpus or in any field log,
                                                          ///< and not sent or handled anywhere in this codebase.
 
+static constexpr uint8_t CMD_SENSOR_REPORT =
+    0x86;  ///< A battery sensor's measurement, sent to its hub unasked. A Somfy outdoor light sensor: `00 05`, the
+           ///< number of decimals (signed), the lux as u16 big-endian, a byte not understood, then the battery's millivolts.
 static constexpr uint8_t CMD_ERROR_RESP = 0xFE;  ///< Error response to any command
 
 // === CMD_ERROR_RESP result byte ===

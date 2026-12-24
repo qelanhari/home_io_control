@@ -123,6 +123,8 @@ const char *command_name(uint8_t cmd) {
       return "REBOOT";
     case CMD_SERVICE_STATUS_ACK:
       return "SERVICE_STATUS_ACK";
+    case CMD_SENSOR_REPORT:
+      return "SENSOR_REPORT";
     case CMD_ERROR_RESP:
       return "ERROR_RESP";
     default:

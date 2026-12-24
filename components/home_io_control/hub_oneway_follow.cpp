@@ -115,10 +115,36 @@ bool IOHomeControlComponent::apply_optimistic_linked_state_(const OneWayFrameInf
       // it is evidence of travel even where the optimistic overlay is disabled.
       if (dev != nullptr)
         note_moving_evidence(*dev, millis());
-      this->registry_.apply_optimistic_target(device_id, *target);
+      const bool door = dev != nullptr && (dev->type == DeviceType::GATE_OPENER || dev->type == DeviceType::GARAGE_OPENER);
+      if (door && *target == 0.0F) {
+        this->predict_toggled_door_(device_id, *dev, info);
+      } else {
+        this->registry_.apply_optimistic_target(device_id, *target);
+      }
     }
   }
   return is_stop;
+}
+
+void IOHomeControlComponent::predict_toggled_door_(const std::string &device_id, IoDevice &dev,
+                                                   const OneWayFrameInfo &info) {
+  // Another copy of a press already followed is no second press.
+  const uint64_t sender = static_cast<uint64_t>(info.src[0]) << 16 | static_cast<uint64_t>(info.src[1]) << 8 | info.src[2];
+  if (info.has_sequence && dev.press_watch.repeats(sender << 16 | info.sequence))
+    return;
+  // The one button says "open" whichever way the door goes: at rest it leaves where it is, and moving it stops.
+  const bool moving = !effective_is_stopped(dev);
+  const float closed = dev.inverted ? 0.0F : 100.0F;
+  const float position = dev.position;
+  const bool garage = dev.type == DeviceType::GARAGE_OPENER;
+  if (moving) {
+    this->registry_.apply_optimistic_stop(device_id);
+    return;
+  }
+  const bool closing = position != closed;
+  this->registry_.apply_optimistic_target(device_id, closing ? closed : 100.0F - closed);
+  if (IoDevice *door = this->registry_.get(device_id); door != nullptr)
+    door->press_watch.begin(garage, position, closing, millis());
 }
 
 void IOHomeControlComponent::maybe_fire_sender_event_(const OneWayFrameInfo &info, bool linked,

@@ -145,6 +145,7 @@ bool DeviceRegistry::apply_optimistic_target(const std::string &device_id, float
     ESP_LOGD(TAG, "Device %s: optimistic target=%.0f (inverted=%s, last reported position=%.0f)", device_id.c_str(),
              target_io_position, it->second.inverted ? "YES" : "NO", it->second.position);
   }
+  it->second.press_watch.clear();  // the caller starts it again for a press
   it->second.optimistic.target = target_io_position;
   it->second.optimistic.motion = OptimisticState::Motion::MOVING;
   it->second.optimistic.forget_replaced_movement();  // a new command supersedes any pending STOP's
@@ -165,6 +166,7 @@ bool DeviceRegistry::apply_optimistic_stop(const std::string &device_id, bool re
     optimistic.stop_replaced_movement = true;
     optimistic.stop_replaced_target = optimistic.target;
   }
+  it->second.press_watch.clear();
   optimistic.target = UNKNOWN_POSITION;
   optimistic.motion = OptimisticState::Motion::STOPPED;
   notify(device_id);

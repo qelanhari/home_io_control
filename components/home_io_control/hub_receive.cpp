@@ -130,6 +130,8 @@ void IOHomeControlComponent::on_overheard_frame(const IoFrame &frame, const Radi
                                                 int16_t rssi_dbm, uint32_t now) {
   // A data-transport frame of another controller that a wait of ours heard: a queued transfer read gives way to it.
   this->transfer_reader_.note_transfer_frame(frame, now);
+  for (const auto &listener : this->frame_listeners_)
+    listener(frame, rssi_dbm);
   this->oneway_receiver_.keep_overheard(frame, now, rssi_dbm);
 }
 
@@ -182,6 +184,8 @@ void IOHomeControlComponent::process_received_packet_(const RadioRxPacket &packe
 
   // A data-transport frame of another controller to or from a device of ours: a queued transfer read gives way.
   this->transfer_reader_.note_transfer_frame(frame, millis());
+  for (const auto &listener : this->frame_listeners_)
+    listener(frame, this->radio_->get_last_capture().rssi_or_unknown());
 
   // === Key-extraction responder ("Recover System Key") ===
   // Runs before the exchange-internal drop below: a hub-issued 0x3C challenging our own 0x37 is

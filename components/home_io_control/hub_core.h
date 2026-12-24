@@ -610,6 +610,13 @@ class IOHomeControlComponent : public Component,
   /// @param armed Desired state.
   void set_key_extraction_armed(bool armed) override { this->key_extraction_.set_armed(armed); }
 
+  /// Calls @p listener with every frame received outside our own exchanges' replies (any command, any address). It runs
+  /// inside the reception, possibly in the middle of an exchange: it must only take note.
+  /// The level is RSSI_UNKNOWN_DBM when the radio has none for the frame.
+  void add_frame_listener(std::function<void(const IoFrame &, int16_t rssi_dbm)> listener) {
+    this->frame_listeners_.push_back(std::move(listener));
+  }
+
   /// Register a callback invoked whenever the key-extraction armed state changes — manual
   /// toggle, successful extraction, or auto-off timeout — so the switch entity can keep its
   /// displayed state in sync when the hub disarms itself rather than the user. Single-slot,
@@ -1231,6 +1238,8 @@ class IOHomeControlComponent : public Component,
   /// @param device_ids Devices to apply optimistic state to (see resolve_1w_target_devices_()).
   /// @return true if the intent resolved to a STOP (caller should poll immediately).
   bool apply_optimistic_linked_state_(const OneWayFrameInfo &info, const std::vector<std::string> &device_ids);
+  /// @brief Show what a press on a one-button remote makes of a gate or garage door.
+  void predict_toggled_door_(const std::string &device_id, IoDevice &dev, const OneWayFrameInfo &info);
   /// React to a deduplicated 1W press from a remote: apply the optimistic state to the devices it
   /// controls (resolve_1w_target_devices_()), schedule their status polls (at once after a STOP,
   /// otherwise after `remote_activity_poll_delay_ms`) and, when switched on, open the catch-up burst
@@ -1707,6 +1716,7 @@ class IOHomeControlComponent : public Component,
   /// Owns the queued, non-blocking reads of device data objects (ADR 0099). Declared after node_id_ and
   /// heater_controller_ so member-init order matches the initializer list.
   TransferReader transfer_reader_;
+  std::vector<std::function<void(const IoFrame &, int16_t)>> frame_listeners_;
   /// Owns the 1W controller identities, their rolling-sequence counters and the transmit burst.
   /// The third collaborator that drives the radio (ADR 0004), and the only one that awaits
   /// nothing — 1W has no reply to wait for.

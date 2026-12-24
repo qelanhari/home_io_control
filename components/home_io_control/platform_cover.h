@@ -105,6 +105,8 @@ class IOHomeCover : public cover::Cover, public Component, public DeviceBoundEnt
   bool battery_entities_{false};
   bool automation_lock_read_{false};  ///< `automation_lock: true`: the hub reads the motor's lock (ADR 0156).
   float last_io_position_{UNKNOWN_POSITION};
+  float withheld_target_{UNKNOWN_POSITION};  ///< Target of the last moving report that withheld the position.
+  uint32_t withheld_status_ms_{0};             ///< When that report came: only another one repeats it.
   uint32_t status_refresh_interval_ms_{0};  ///< 0 = not opted in; no status refresh is scheduled.
 };
 

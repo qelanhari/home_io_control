@@ -75,6 +75,28 @@ decisions::StoppedReport settle_stopped_report(const std::string &id, IoDevice &
   return verdict;
 }
 
+/// @brief Notice what a gate or garage door's report says of a movement its remote started.
+/// @param before Position of the report before this one.
+/// @param before_target Target of the report before this one.
+/// @param said_stopped The device's own word on being at rest.
+void watch_door_report(IoDevice &dev, float before, float before_target, bool said_stopped) {
+  const bool garage = dev.type == DeviceType::GARAGE_OPENER;
+  const float closed = dev.inverted ? 0.0F : 100.0F;
+  const float open = dev.inverted ? 100.0F : 0.0F;
+  if (!said_stopped)
+    return;
+  if (dev.press_watch.left_unheard(garage, before, before_target, dev.position, dev.target, closed,
+                                   dev.execution_state == ExecutionState::DONE)) {
+    dev.optimistic.target = dev.target;
+    dev.optimistic.motion = OptimisticState::Motion::MOVING;
+    dev.press_watch.begin(garage, before, dev.target == closed, millis());
+  } else if (dev.press_watch.held() && dev.position != dev.target && (dev.target == closed || dev.target == open)) {
+    // It names where it goes, whatever the press was taken for.
+    dev.optimistic.target = dev.target;
+    dev.press_watch.set_closing(dev.target == closed);
+  }
+}
+
 /// @brief Decode the shared target/current position fields used by private response and status‑update frames.
 /// Different frame types use different byte offsets, but the normalization policy is identical once offsets known.
 /// @param dev Device record to update.
@@ -89,6 +111,9 @@ void decode_status_fields(IoDevice &dev, const IoFrame &frame, uint8_t target_of
                           bool allow_tilt_from_extended_response, const std::string &id, StatusPollPolicy &policy) {
   uint16_t const tgt = (frame.data[target_offset] << 8) | frame.data[target_offset + 1];
   uint16_t const cur = (frame.data[current_offset] << 8) | frame.data[current_offset + 1];
+  const float before = dev.position;
+  const float before_target = dev.target;
+  const bool said_stopped = dev.is_stopped;  // settle_stopped_report() may overrule it
   decode_position_report(tgt, cur, dev.is_stopped, dev.target, dev.position);
   // After a first stop off target the next poll decides whether the cover really rests there: worth
   // several attempts. Any other verdict drops a mark an earlier report left, so a cover that moves
@@ -96,7 +121,11 @@ void decode_status_fields(IoDevice &dev, const IoFrame &frame, uint8_t target_of
   policy.set_confirm_stopped(id, settle_stopped_report(id, dev, policy.is_tracking_active(id, dev.last_status)) ==
                                      decisions::StoppedReport::SETTLING);
   // A decoded position is the observation this prediction existed to stand in for.
-  dev.optimistic.clear_position();
+  // Except just after a press on a gate or garage door, whose first answers mislead (PressWatch).
+  if (dev.type == DeviceType::GARAGE_OPENER || dev.type == DeviceType::GATE_OPENER)
+    watch_door_report(dev, before, before_target, said_stopped);
+  if (!dev.press_watch.on_report(dev.position, dev.target, said_stopped, millis()))
+    dev.optimistic.clear_position();
 
   if (allow_tilt_from_extended_response && has_feature(dev.features, device_feature::TILT) &&
       frame.data_len >= EXTENDED_TILT_RESPONSE_MIN_DATA_LEN &&
