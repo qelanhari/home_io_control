@@ -427,8 +427,12 @@ void IOHomeDhwBoostSwitch::setup() {
   this->register_companion_binding_([this](const IoDevice &dev) {
     // Shown only from the heater's FP16 report; a switch with no reading yet keeps its unknown state.
     const int boost = reading_wire(dev, DeviceReading::HOT_WATER_BOOST);
-    if (boost >= 0)
-      this->publish_state(boost != 0);
+    if (boost < 0)
+      return;
+    this->reported_ = boost != 0;
+    // A poll answered before the write goes out must not flip the requested state back.
+    if (!this->writes_.waiting())
+      this->publish_state(*this->reported_);
   });
   this->writes_.follow(this->heating_port_,
                        [this](const HeaterWriteReport &report) { this->on_write_report_(report); });
@@ -437,13 +441,15 @@ void IOHomeDhwBoostSwitch::setup() {
 void IOHomeDhwBoostSwitch::write_state(bool state) {
   if (this->heating_port_ == nullptr)
     return;
-  // The status read inside the hub's write of the boost reading stores the boost reading, and the binding above
-  // publishes it.
+  // The requested state shows at once; the last report of the write replaces it with the heater's own.
+  this->publish_state(state);
   this->writes_.queue(*this->heating_port_,
                       {this->device_id_, {{.target = DeviceReading::HOT_WATER_BOOST, .value = state ? 1.0F : 0.0F}}});
 }
 
 void IOHomeDhwBoostSwitch::on_write_report_(const HeaterWriteReport &report) {
+  if (!this->writes_.waiting())
+    this->publish_state(this->reported_.value_or(false));
   if (report.kind != HeaterWriteReportKind::STEP || report.result != HeaterWriteStepResult::NOT_ACKNOWLEDGED)
     return;
   ESP_LOGW(TAG, "Device %s: boost %s was not acknowledged", this->device_id_.c_str(),

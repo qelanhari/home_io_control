@@ -960,7 +960,11 @@ TEST(PlatformDhwBoostSwitch, AWriteQueuesTheBoostReadingAndTheReadBackIsShown) {
   ASSERT_EQ(hub.heater_writes[0].steps.size(), 1u);
   EXPECT_EQ(std::get<DeviceReading>(hub.heater_writes[0].steps[0].target), DeviceReading::HOT_WATER_BOOST);
   EXPECT_FLOAT_EQ(hub.heater_writes[0].steps[0].value, 1.0F);
-  EXPECT_FALSE(sw.get_state()) << "nothing is shown before the heater has accepted the write";
+  EXPECT_TRUE(sw.get_state()) << "the requested state shows at once";
+  test::WaterHeaterValues stale;
+  stale.boost = 0;
+  publish(hub, stale);
+  EXPECT_TRUE(sw.get_state()) << "a poll answered before the write does not flip it back";
 
   test::WaterHeaterValues readings;
   readings.boost = 1;

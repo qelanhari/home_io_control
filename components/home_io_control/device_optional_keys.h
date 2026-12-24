@@ -68,7 +68,7 @@ inline constexpr OptionalKeyRow OPTIONAL_KEY_ROWS[] = {
     {.platform = "water_heater", .line = "operating_range: {name: \"Operating range\"}", .needs_any = device_feature::HOT_WATER_HEATING_PROGRAM},
     {.platform = "water_heater", .line = "showers_available: {name: \"Showers available\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},
     {.platform = "water_heater", .line = "showers_target: {name: \"Showers target\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},
-    {.platform = "water_heater", .line = "heating_power: {name: \"Heating power\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},
+    {.platform = "water_heater", .line = "heating_power: {name: \"Heating power\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA | device_feature::HOT_WATER_TOP_PROBE},
     {.platform = "water_heater", .line = "hot_water_volume: {name: \"Hot water volume\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},
     {.platform = "water_heater", .line = "fault_code: {name: \"Fault code\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},
     {.platform = "water_heater", .line = "second_temperature: {name: \"Second temperature\"}", .needs_any = device_feature::HOT_WATER_REGISTERS_GUELMA},

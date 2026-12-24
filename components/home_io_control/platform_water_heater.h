@@ -310,7 +310,7 @@ class IOHomeDhwBoostSwitch : public switch_::Switch, public Component, public De
   [[nodiscard]] float get_setup_priority() const override { return setup_priority::DATA; }
 
  protected:
-  /// @brief Queue the start or end of the boost; the read-back publishes the state.
+  /// @brief Queue the start or end of the boost and show it at once; the read-back confirms or withdraws it.
   /// @param state True to start a boost.
   void write_state(bool state) override;
 
@@ -318,7 +318,8 @@ class IOHomeDhwBoostSwitch : public switch_::Switch, public Component, public De
   /// not sent (HeaterWriteStepResult::NOT_SENT) was logged by the controller with its reason, so nothing is added.
   void on_write_report_(const HeaterWriteReport &report);
 
-  HeaterWriteFollower writes_;  ///< The switch's queued writes and their reports.
+  HeaterWriteFollower writes_;     ///< The switch's queued writes and their reports.
+  std::optional<bool> reported_;  ///< The heater's last own report, shown again when a write fails.
 };
 
 }  // namespace home_io_control

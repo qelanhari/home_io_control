@@ -655,6 +655,12 @@ constexpr DeviceReadingRow DEVICE_READINGS[] = {
      .reading = DeviceReading::HOT_WATER_HEATING_POWER,
      .poll = ReadingPoll::EVERY_POLL,
      .feature = DeviceFeature::HOT_WATER_REGISTERS_GUELMA},
+    // An Atlantic Calypso Split V2 answers the same register: 9 W at rest, as its vendor hub shows.
+    {.name = "hot_water_heating_power_calypso_split",
+     .source = RegisterSource{.fn = DeviceRegister::DHW_HEATING_POWER},
+     .reading = DeviceReading::HOT_WATER_HEATING_POWER,
+     .poll = ReadingPoll::EVERY_POLL,
+     .feature = DeviceFeature::HOT_WATER_TOP_PROBE},
     {.name = "hot_water_energy_guelma",
      .source = RegisterSource{.fn = DeviceRegister::DHW_ENERGY},
      .reading = DeviceReading::HOT_WATER_ENERGY,
