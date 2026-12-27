@@ -105,6 +105,9 @@ const std::map<std::string, Kind> PUBLIC_MEMBERS = {
     {"enable_model_name", Kind::CONFIGURE},
     {"add_heater_write_report_callback", Kind::CONFIGURE},
     {"add_event_listener", Kind::CONFIGURE},
+    {"add_frame_listener", Kind::CONFIGURE},
+    // Taken once at setup; its exchange is called from loop() only, while background_radio_allowed() holds.
+    {"transfer_port", Kind::CONFIGURE},
     // --- Read what the hub holds ---
     {"get_tuning_number_value", Kind::READ},
     {"get_tuning_select_value", Kind::READ},

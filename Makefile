@@ -427,6 +427,8 @@ firmware-test-fwupdate:
 
 # All component source files needed for tests (protocol + platform + hub + radio drivers)
 COMPONENT_SRCS := $(wildcard components/home_io_control/*.cpp)
+# The part of the Zone Control that needs no entity stubs.
+ZONE_CONTROL_SRCS := components/home_io_zone_control/zone_transfer.cpp
 
 # Test stubs (only global symbols — App, global_preferences, fnv1_hash) plus per-test isolation:
 # test_isolation.cpp resets test_scheduler's pending-timer registry and enforces the ManualClock
@@ -447,7 +449,7 @@ FULLSTACK_SRCS := $(sort $(wildcard tests/fullstack/*.cpp)) tests/support/io_bli
 # Include paths (build/corpus holds the generated golden-frame corpus header — see corpus-gen below).
 # -Itests comes last: test files name shared harness headers relative to tests/ ("stubs/…",
 # "support/…") from whichever layer directory they live in; component headers still win.
-INCLUDES := -Icomponents/home_io_control \
+INCLUDES := -Icomponents/home_io_control -Icomponents/home_io_zone_control \
             -Itests/include \
             -Itests/support \
             -Ibuild/corpus \
@@ -576,7 +578,7 @@ HOST_COMPONENT_FLAGS ?=
 HOST_CXXFLAGS := -std=c++20 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-reorder -DIRAM_ATTR= \
                  $(UNIT_TEST_DEFINES) $(INCLUDES) $(HOST_EXTRA_FLAGS)
 
-HOST_SRCS := $(COMPONENT_SRCS) $(STUB_SRCS) $(TEST_SRCS)
+HOST_SRCS := $(COMPONENT_SRCS) $(ZONE_CONTROL_SRCS) $(STUB_SRCS) $(TEST_SRCS)
 HOST_OBJS := $(patsubst %.cpp,$(HOST_OBJ_DIR)/%.o,$(HOST_SRCS))
 HOST_DEPS := $(HOST_OBJS:.o=.d)
 HOST_TEST_BIN := $(HOST_BUILD_DIR)/test_home_io_control

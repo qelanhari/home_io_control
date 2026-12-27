@@ -597,6 +597,17 @@ class IOHomeControlComponent : public Component,
     this->radio_state_callbacks_.push_back(std::move(callback));
   }
 
+  /// Called with a received frame and its level (RSSI_UNKNOWN_DBM when the radio has none).
+  using FrameListener = std::function<void(const IoFrame &frame, int16_t rssi_dbm)>;
+  /// @brief Call @p listener with every frame received outside the replies to the hub's own exchanges.
+  /// @details It runs inside the reception, possibly in the middle of an exchange: it must only take note.
+  /// @param listener The callback.
+  void add_frame_listener(FrameListener listener) { this->frame_listeners_.push_back(std::move(listener)); }
+
+  /// @brief What a component that runs transfer sessions of its own needs from the hub.
+  /// @return The hub calls; valid as long as the hub.
+  [[nodiscard]] TransferPort transfer_port();
+
   /// @brief Arm or disarm the "Recover System Key" (key extraction) responder.
   ///
   /// Thin forwarder to the KeyExtractionResponder collaborator (key_extraction_responder.h).
@@ -1707,6 +1718,7 @@ class IOHomeControlComponent : public Component,
   /// Owns the queued, non-blocking reads of device data objects (ADR 0099). Declared after node_id_ and
   /// heater_controller_ so member-init order matches the initializer list.
   TransferReader transfer_reader_;
+  std::vector<FrameListener> frame_listeners_;  ///< See add_frame_listener().
   /// Owns the 1W controller identities, their rolling-sequence counters and the transmit burst.
   /// The third collaborator that drives the radio (ADR 0004), and the only one that awaits
   /// nothing — 1W has no reply to wait for.

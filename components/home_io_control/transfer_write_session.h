@@ -72,6 +72,12 @@ class TransferWriteSession {
   /// @param reply The answer, or nullptr when the device did not answer. The answer to the close is ignored.
   void on_answer(const IoFrame *reply);
 
+  /// @brief Give the write up, for instance because the radio stayed taken.
+  ///
+  /// A transfer the device opened is closed first: the next request is the close, and the write ends NOT_ACKNOWLEDGED.
+  /// Before the open is answered it ends NO_ANSWER at once. No effect once the close is next or once done().
+  void abandon();
+
   /// True once the write ended and no request is left; outcome() is final.
   [[nodiscard]] bool done() const { return phase_ == Phase::DONE; }
   /// How the write ended; meaningful once done().

@@ -143,14 +143,47 @@ static constexpr uint16_t TRANSFER_BOILER_OFFSETS[] = {0x0007, 0x002F, 0x005C, 0
 /// @brief The offsets that an Atlantic boiler's gas consumption counters are read from, ascending.
 static constexpr uint16_t TRANSFER_BOILER_ENERGY_OFFSETS[] = {0x0022, 0x0024, 0x0026};
 
+/// @name Atlantic Zone Control tables (node type 0x1C, subtype 0)
+/// A table opened at its own offset answers a marker byte and 16 places, room 1 first; room n alone is at offset + n.
+/// Read and written from the hub on one installation of five rooms.
+/// \todo Confirm on a second installation.
+/// @{
+static constexpr uint8_t ZONE_CONTROL_ROOMS = 8;                   ///< Rooms the hub reads and writes.
+static constexpr uint16_t ZONE_CONTROL_MODE = 0x0027;              ///< The whole unit: 0 stop, 1 heating, 2 cooling.
+static constexpr uint16_t ZONE_CONTROL_ROOM_TEMPERATURE = 0x0189;  ///< Tenths of a degree.
+static constexpr uint16_t ZONE_CONTROL_HEATING_ON = 0x01BB;        ///< One byte a room, 0 or 1.
+static constexpr uint16_t ZONE_CONTROL_COOLING_ON = 0x01CC;        ///< One byte a room, 0 or 1.
+static constexpr uint16_t ZONE_CONTROL_HEATING_TARGET = 0x01E4;    ///< Tenths of a degree.
+static constexpr uint16_t ZONE_CONTROL_COOLING_TARGET = 0x01F5;    ///< Tenths of a degree.
+static constexpr uint16_t ZONE_CONTROL_TABLE_BYTES = 1 + 2 * 16;   ///< The longest answer: a table of temperatures.
+/// The lowest and highest target the unit declares, in its entries 0x0233 and 0x0299.
+static constexpr float ZONE_CONTROL_TARGET_MIN_C = 16.0F;
+static constexpr float ZONE_CONTROL_TARGET_MAX_C = 30.0F;
+static constexpr uint16_t ZONE_CONTROL_MODE_MAX = 2;
+/// @}
+
 /// Row of TRANSFER_RECIPES that reads an Atlantic heat pump entry; also its `read_object` probe index.
 static constexpr uint8_t TRANSFER_RECIPE_ATLANTIC_HEAT_PUMP = TRANSFER_PROBE_RECIPE_COUNT;
 /// Row of TRANSFER_RECIPES that reads an Atlantic boiler entry; also its `read_object` probe index.
 static constexpr uint8_t TRANSFER_RECIPE_ATLANTIC_BOILER = TRANSFER_PROBE_RECIPE_COUNT + 1;
 /// Row of TRANSFER_RECIPES that reads an Atlantic boiler gas counter entry; also its `read_object` probe index.
 static constexpr uint8_t TRANSFER_RECIPE_ATLANTIC_BOILER_ENERGY = TRANSFER_PROBE_RECIPE_COUNT + 2;
+/// Row of TRANSFER_RECIPES that reads an Atlantic Zone Control entry or table; also its `read_object` probe index.
+static constexpr uint8_t TRANSFER_RECIPE_ZONE_CONTROL = TRANSFER_PROBE_RECIPE_COUNT + 3;
 
 namespace transfer_detail {
+/// The mode, the room temperatures, then each table of settings with the entry of each of its rooms.
+consteval std::array<uint16_t, 2 + 4 * (1 + ZONE_CONTROL_ROOMS)> zone_control_offsets() {
+  std::array<uint16_t, 2 + 4 * (1 + ZONE_CONTROL_ROOMS)> offsets{ZONE_CONTROL_MODE, ZONE_CONTROL_ROOM_TEMPERATURE};
+  size_t next = 2;
+  for (const uint16_t table :
+       {ZONE_CONTROL_HEATING_ON, ZONE_CONTROL_COOLING_ON, ZONE_CONTROL_HEATING_TARGET, ZONE_CONTROL_COOLING_TARGET}) {
+    for (uint16_t room = 0; room <= ZONE_CONTROL_ROOMS; room++)
+      offsets[next++] = table + room;
+  }
+  return offsets;
+}
+
 /// One recipe per step of @p steps: that single open, offset 0, the probe's size cap, no retry.
 template<size_t N> consteval std::array<TransferRecipe, N> one_step_recipes(const TransferOpenStep (&steps)[N]) {
   std::array<TransferRecipe, N> recipes{};
@@ -173,8 +206,11 @@ consteval std::array<TransferRecipe, N + M> probe_rows_then(const TransferOpenSt
 }
 }  // namespace transfer_detail
 
+/// @brief The offsets an Atlantic Zone Control is read at, ascending.
+static constexpr auto TRANSFER_ZONE_CONTROL_OFFSETS = transfer_detail::zone_control_offsets();
+
 /// @brief The recipes for scheduled reads, appended behind the probe rows; append only, never reorder.
-static constexpr std::array<TransferRecipe, 3> TRANSFER_APPENDED_RECIPES = {{
+static constexpr std::array<TransferRecipe, 4> TRANSFER_APPENDED_RECIPES = {{
     // Row TRANSFER_RECIPE_ATLANTIC_HEAT_PUMP: one entry, 3 bytes in the captures, so a single block is enough.
     // About one in three of the TaHoma's data opens carried no data (94 of 249) on the capturing installation, so
     // an empty answer is tried once more from the prepare open.
@@ -196,6 +232,12 @@ static constexpr std::array<TransferRecipe, 3> TRANSFER_APPENDED_RECIPES = {{
      .max_bytes = TRANSFER_BLOCK_SIZE,
      .retry_empty_open = true,
      .open_gap_ms = TRANSFER_BOILER_COUNTER_OPEN_GAP_MS},
+    // Row TRANSFER_RECIPE_ZONE_CONTROL: a whole table in two blocks, so that one read covers every room.
+    {.opens = TRANSFER_ATLANTIC_STEPS,
+     .offsets = TRANSFER_ZONE_CONTROL_OFFSETS,
+     .max_bytes = ZONE_CONTROL_TABLE_BYTES,
+     .open_gap_ms = TRANSFER_ZONE_CONTROL_OPEN_GAP_MS,
+     .step_gap_ms = TRANSFER_ZONE_CONTROL_STEP_GAP_MS},
 }};
 
 /// @brief Every recipe a transfer read can follow, and the read allowlist (ADR 0062, ADR 0099).
@@ -205,7 +247,7 @@ static constexpr std::array<TransferRecipe, 3> TRANSFER_APPENDED_RECIPES = {{
 /// probe index is the row. create_transfer_open() refuses any class, id and offset that no row names.
 static constexpr std::array<TransferRecipe, TRANSFER_PROBE_RECIPE_COUNT + TRANSFER_APPENDED_RECIPES.size()>
     TRANSFER_RECIPES = transfer_detail::probe_rows_then(TRANSFER_PROBE_STEPS, TRANSFER_APPENDED_RECIPES);
-static_assert(TRANSFER_RECIPES.size() > TRANSFER_RECIPE_ATLANTIC_BOILER_ENERGY);
+static_assert(TRANSFER_RECIPES.size() > TRANSFER_RECIPE_ZONE_CONTROL);
 
 // === The write table (ADR 0152) ===
 
@@ -342,24 +384,67 @@ static constexpr TransferWriteEntry TRANSFER_WRITE_BOILER_OVERRIDE_DURATION = {
              .write_range = ValueRange{1.0F, static_cast<float>(BOILER_OVERRIDE_DURATION_MAX_H)}}};
 /// @}
 
+namespace transfer_detail {
+static constexpr size_t BOILER_WRITE_COUNT = 12;
+static constexpr size_t ZONE_CONTROL_WRITE_COUNT = 1 + 4 * ZONE_CONTROL_ROOMS;
+
+/// The mode of the unit, then the heating switch, cooling switch, heating target and cooling target of each room.
+consteval std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> zone_control_writes() {
+  constexpr TransferObject object = {TRANSFER_OBJECT_CLASS_ATLANTIC, TRANSFER_OBJECT_ATLANTIC_WRITE};
+  constexpr ValueForm on_off = {.codec = ValueCodec::BINARY};
+  constexpr ValueForm target = {.codec = ValueCodec::TENTHS_S16_BE,
+                                .write_range = ValueRange{ZONE_CONTROL_TARGET_MIN_C, ZONE_CONTROL_TARGET_MAX_C}};
+  std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> entries{};
+  entries[0] = {.object = object,
+                .offset = ZONE_CONTROL_MODE,
+                .length = 1,
+                .form = {.codec = ValueCodec::BOUNDED_BYTE, .max_value = ZONE_CONTROL_MODE_MAX}};
+  size_t next = 1;
+  for (uint16_t room = 1; room <= ZONE_CONTROL_ROOMS; room++) {
+    for (const uint16_t table : {ZONE_CONTROL_HEATING_ON, ZONE_CONTROL_COOLING_ON})
+      entries[next++] = {.object = object, .offset = static_cast<uint16_t>(table + room), .length = 1, .form = on_off};
+    for (const uint16_t table : {ZONE_CONTROL_HEATING_TARGET, ZONE_CONTROL_COOLING_TARGET})
+      entries[next++] = {.object = object, .offset = static_cast<uint16_t>(table + room), .length = 2, .form = target};
+  }
+  return entries;
+}
+
+consteval std::array<TransferWriteEntry, BOILER_WRITE_COUNT + ZONE_CONTROL_WRITE_COUNT> write_entries(
+    const std::array<TransferWriteEntry, BOILER_WRITE_COUNT> &boiler,
+    const std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> &zone_control) {
+  std::array<TransferWriteEntry, BOILER_WRITE_COUNT + ZONE_CONTROL_WRITE_COUNT> entries{};
+  for (size_t i = 0; i < boiler.size(); i++)
+    entries[i] = boiler[i];
+  for (size_t i = 0; i < zone_control.size(); i++)
+    entries[boiler.size() + i] = zone_control[i];
+  return entries;
+}
+}  // namespace transfer_detail
+
+/// The entries of an Atlantic Zone Control (node type 0x1C, subtype 0) that the hub writes. The unit accepts a write
+/// before it takes the value: the entry reads `41 FF FF`, then `40`, then the value.
+static constexpr auto TRANSFER_ZONE_CONTROL_WRITES = transfer_detail::zone_control_writes();
+
 /// @brief Every entry the hub may write: the write allowlist (ADR 0152), separate from the read recipes.
 ///
 /// create_transfer_write_open() and create_transfer_write_block() build a request only for an entry equal to a row of
 /// this table. Append a row and its write side; nothing else changes.
-static constexpr std::array<TransferWriteEntry, 12> TRANSFER_WRITE_ENTRIES = {{
-    TRANSFER_WRITE_BOILER_HEATING_MODE,
-    TRANSFER_WRITE_BOILER_COMFORT_TARGET,
-    TRANSFER_WRITE_BOILER_ECO_TARGET,
-    TRANSFER_WRITE_BOILER_HOT_WATER_COMFORT_TARGET,
-    TRANSFER_WRITE_BOILER_HOT_WATER_ECO_TARGET,
-    TRANSFER_WRITE_BOILER_HOT_WATER_MODE,
-    TRANSFER_WRITE_BOILER_HOT_WATER,
-    TRANSFER_WRITE_BOILER_HOT_WATER_BOOST,
-    TRANSFER_WRITE_BOILER_HEATING,
-    TRANSFER_WRITE_BOILER_OVERRIDE_TARGET,
-    TRANSFER_WRITE_BOILER_OVERRIDE,
-    TRANSFER_WRITE_BOILER_OVERRIDE_DURATION,
-}};
+static constexpr auto TRANSFER_WRITE_ENTRIES =
+    transfer_detail::write_entries({{
+                                       TRANSFER_WRITE_BOILER_HEATING_MODE,
+                                       TRANSFER_WRITE_BOILER_COMFORT_TARGET,
+                                       TRANSFER_WRITE_BOILER_ECO_TARGET,
+                                       TRANSFER_WRITE_BOILER_HOT_WATER_COMFORT_TARGET,
+                                       TRANSFER_WRITE_BOILER_HOT_WATER_ECO_TARGET,
+                                       TRANSFER_WRITE_BOILER_HOT_WATER_MODE,
+                                       TRANSFER_WRITE_BOILER_HOT_WATER,
+                                       TRANSFER_WRITE_BOILER_HOT_WATER_BOOST,
+                                       TRANSFER_WRITE_BOILER_HEATING,
+                                       TRANSFER_WRITE_BOILER_OVERRIDE_TARGET,
+                                       TRANSFER_WRITE_BOILER_OVERRIDE,
+                                       TRANSFER_WRITE_BOILER_OVERRIDE_DURATION,
+                                   }},
+                                   TRANSFER_ZONE_CONTROL_WRITES);
 
 }  // namespace home_io_control
 }  // namespace esphome

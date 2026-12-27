@@ -483,6 +483,11 @@ static constexpr uint32_t TRANSFER_STEP_GAP_MS = 650;
 /// Open gap of an Atlantic boiler's gas-counter recipe: the appliance answers the data open with its no-value
 /// sentinel (`81 FF FF`) when opened within 1500 ms of the prepare open, and answers the counter at 2500 ms.
 static constexpr uint32_t TRANSFER_BOILER_COUNTER_OPEN_GAP_MS = 2500;
+/// Pause of an Atlantic Zone Control's transfers before the data open. A TaHoma leaves about 400 ms there.
+static constexpr uint32_t TRANSFER_ZONE_CONTROL_OPEN_GAP_MS = 450;
+/// Pause of an Atlantic Zone Control's transfers before a block and before the close. Its room thermostats go on after
+/// about 30 ms.
+static constexpr uint32_t TRANSFER_ZONE_CONTROL_STEP_GAP_MS = 60;
 /// Re-check delay of a transfer step that found the radio held by other hub work (a command, pairing, a key
 /// extraction, a one-way burst).
 static constexpr uint32_t TRANSFER_RADIO_HELD_RETRY_MS = 100;

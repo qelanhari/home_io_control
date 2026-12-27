@@ -70,5 +70,13 @@ enum class RecordedAnswer : uint8_t {
 using RecordedExchangeFn =
     std::function<RecordedAnswer(const std::string &device_id, const IoFrame &request, IoFrame &response)>;
 
+/// @brief The hub calls of a component that runs transfer sessions of its own
+/// (IOHomeControlComponent::transfer_port()).
+struct TransferPort {
+  RecordedExchangeFn exchange;                     ///< One recorded exchange; blocks until the answer or the time-out.
+  std::function<bool()> background_radio_allowed;  ///< True when no radio work runs and background work may start.
+  const uint8_t *node_id{nullptr};                 ///< The hub's own 3-byte node ID.
+};
+
 }  // namespace home_io_control
 }  // namespace esphome

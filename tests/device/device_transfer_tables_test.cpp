@@ -66,6 +66,19 @@ TEST(DeviceTransferTables, AtlanticBoilerEnergyRecipeOpensTheSameObjectsWithALon
   EXPECT_EQ(std::ranges::adjacent_find(recipe.offsets), recipe.offsets.end()) << "no offset twice";
 }
 
+TEST(DeviceTransferTables, ZoneControlRecipeReadsWholeTablesAndSingleRooms) {
+  ASSERT_EQ(TRANSFER_RECIPE_ZONE_CONTROL, 33u) << "the row behind the boiler's counters";
+  const TransferRecipe &recipe = TRANSFER_RECIPES[TRANSFER_RECIPE_ZONE_CONTROL];
+  EXPECT_EQ(recipe.max_bytes, 33u) << "a marker and sixteen words";
+  EXPECT_LT(recipe.step_gap_ms, TRANSFER_STEP_GAP_MS);
+  EXPECT_EQ(TRANSFER_RECIPES[TRANSFER_RECIPE_ATLANTIC_BOILER].step_gap_ms, TRANSFER_STEP_GAP_MS);
+  EXPECT_TRUE(transfer_recipe_allows_offset(recipe, 0x01E4)) << "the heating targets of every room";
+  EXPECT_TRUE(transfer_recipe_allows_offset(recipe, 0x01E8)) << "the heating target of room 4";
+  EXPECT_FALSE(transfer_recipe_allows_offset(recipe, 0x01ED)) << "a ninth room";
+  EXPECT_TRUE(std::ranges::is_sorted(recipe.offsets));
+  EXPECT_EQ(std::ranges::adjacent_find(recipe.offsets), recipe.offsets.end()) << "no offset twice";
+}
+
 TEST(DeviceTransferTables, TransferOpenTableKeepsItsFirstIndexesAndClasses) {
   // The probe index is a row of this table and is published, so existing rows never move.
   EXPECT_EQ(probe_object(0).id, TRANSFER_OBJECT_ACTUATOR_CAPACITY);

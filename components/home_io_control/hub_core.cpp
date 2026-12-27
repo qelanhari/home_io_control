@@ -593,6 +593,14 @@ HeaterControllerHub IOHomeControlComponent::make_heater_controller_hub_() {
   return hub;
 }
 
+TransferPort IOHomeControlComponent::transfer_port() {
+  return {
+      .exchange = [this](const std::string &device_id, const IoFrame &request,
+                         IoFrame &response) { return this->exchange_recorded_(device_id, request, response); },
+      .background_radio_allowed = [this]() { return !this->radio_work_running() && this->background_radio_allowed_(); },
+      .node_id = this->node_id_};
+}
+
 ActuatorControllerHub IOHomeControlComponent::make_actuator_controller_hub_() {
   ActuatorControllerHub hub;
   hub.exchange_and_update = [this](const std::string &device_id, const IoFrame &request, bool warn_on_no_response,

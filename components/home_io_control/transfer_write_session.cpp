@@ -111,6 +111,14 @@ void TransferWriteSession::on_block_answer_(const IoFrame *reply) {
 
 // === Ending ===
 
+void TransferWriteSession::abandon() {
+  if (this->phase_ == Phase::OPEN) {
+    this->finish_(TransferWriteOutcome::NO_ANSWER);
+  } else if (this->phase_ == Phase::BLOCK) {
+    this->close_then_(TransferWriteOutcome::NOT_ACKNOWLEDGED);
+  }
+}
+
 void TransferWriteSession::close_then_(TransferWriteOutcome outcome) {
   this->outcome_ = outcome;
   this->phase_ = Phase::CLOSE;
