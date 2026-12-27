@@ -1,5 +1,6 @@
 #include "zone_control.h"
 
+#include "../home_io_control/device_transfer_tables.h"
 #include "../home_io_control/proto_frame.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/log.h"
@@ -21,6 +22,8 @@ using home_io_control::RecordedAnswer;
 namespace {
 
 const char *const TAG = "home_io_zone_control";
+constexpr int MAX_OFFSET = 0x03FF;
+constexpr size_t BYTES_PER_LINE = 32;
 /// Pause between two sessions, so the unit can serve its thermostats and another controller.
 constexpr uint32_t SESSION_GAP_MS = 300;
 /// A session the radio does not let through is abandoned, then closed as soon as the radio is free.
@@ -73,6 +76,20 @@ void ZoneControl::request_mode(MasterMode mode) {
   this->refresh_();
 }
 
+void ZoneControl::read_entry(const std::string &tag, int offset) {
+  if (offset < 0 || offset > MAX_OFFSET || this->asked_) {
+    ESP_LOGW(TAG, "RESULT tag=%s op=read offset=%04X outcome=%s status=FF length=0", tag.c_str(),
+             static_cast<unsigned>(offset), this->asked_ ? "busy" : "refused");
+    return;
+  }
+  this->asked_ = true;
+  this->asked_tag_ = tag;
+  this->asked_offset_ = {static_cast<uint16_t>(offset)};
+  this->asked_recipe_[0] = home_io_control::TRANSFER_RECIPES[home_io_control::TRANSFER_RECIPE_ZONE_CONTROL];
+  this->asked_recipe_[0].offsets = this->asked_offset_;
+  this->asked_recipe_[0].max_bytes = home_io_control::TRANSFER_PROBE_MAX_BYTES;
+}
+
 void ZoneControl::loop() {
   if (static_cast<int32_t>(millis() - this->next_step_ms_) < 0 || this->hub_->is_failed() || !this->hub_->is_ready())
     return;
@@ -91,6 +108,13 @@ void ZoneControl::loop() {
 }
 
 void ZoneControl::start_next_() {
+  // An explored entry gives way to nothing but a running transfer: it is a person waiting at a tool.
+  this->exploring_ = this->asked_;
+  if (this->exploring_) {
+    this->transfer_.emplace(this->asked_offset_[0], this->asked_recipe_);
+    this->started_ms_ = millis();
+    return;
+  }
   std::optional<Operation> operation = this->planner_.next(millis());
   if (!operation.has_value())
     return;
@@ -116,6 +140,11 @@ void ZoneControl::finish_() {
   const ZoneTransfer transfer = std::move(*this->transfer_);
   this->transfer_.reset();
   this->next_step_ms_ = millis() + SESSION_GAP_MS;
+  if (this->exploring_) {
+    this->log_entry_(transfer);
+    this->asked_ = false;
+    return;
+  }
   const Operation &operation = transfer.operation();
   ESP_LOGD(TAG, "%s %04X: %s, status %02X", operation.write ? "write" : "read", operation.offset,
            transfer.outcome_name(), transfer.status());
@@ -135,6 +164,24 @@ void ZoneControl::refresh_() {
     this->mode_select_->refresh();
   if (this->master_climate_ != nullptr)
     this->master_climate_->refresh();
+}
+
+void ZoneControl::log_entry_(const ZoneTransfer &transfer) const {
+  // One word, for the tools that read this line.
+  std::string outcome = transfer.outcome() == Outcome::OK ? "ok" : transfer.outcome_name();
+  std::replace(outcome.begin(), outcome.end(), ' ', '_');
+  const std::vector<uint8_t> value = transfer.value();
+  for (size_t pos = 0; pos < value.size(); pos += BYTES_PER_LINE) {
+    std::string hex;
+    for (size_t i = pos; i < std::min(value.size(), pos + BYTES_PER_LINE); i++) {
+      char byte[4];
+      snprintf(byte, sizeof(byte), "%02X.", value[i]);
+      hex += byte;
+    }
+    ESP_LOGI(TAG, "DATA tag=%s pos=%u hex=%s", this->asked_tag_.c_str(), static_cast<unsigned>(pos), hex.c_str());
+  }
+  ESP_LOGI(TAG, "RESULT tag=%s op=read offset=%04X outcome=%s status=%02X length=%u", this->asked_tag_.c_str(),
+           transfer.operation().offset, outcome.c_str(), transfer.status(), static_cast<unsigned>(value.size()));
 }
 
 // === ZoneClimate ===

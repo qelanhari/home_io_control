@@ -16,6 +16,7 @@
 #include "../home_io_control/hub_core.h"
 #include "esphome/core/component.h"
 
+#include <array>
 #include <optional>
 #include <string>
 #include <vector>
@@ -45,6 +46,9 @@ class ZoneControl : public Component {
 
   void request(uint8_t zone, Setting setting, int16_t value);
   void request_mode(MasterMode mode);
+  /// Reads one entry and logs it (`DATA` and `RESULT` lines), to explore the unit's table from a YAML action.
+  void read_entry(const std::string &tag, int offset);
+
   ZoneState zone(uint8_t zone) const { return this->planner_.zone(zone); }
   ZoneState shown_zone(uint8_t zone) const { return this->planner_.shown_zone(zone); }
   bool waiting(uint8_t zone) const { return this->planner_.waiting(zone); }
@@ -57,6 +61,7 @@ class ZoneControl : public Component {
   void step_();
   void finish_();
   void refresh_();
+  void log_entry_(const ZoneTransfer &transfer) const;
 
   home_io_control::IOHomeControlComponent *hub_{nullptr};
   home_io_control::TransferPort port_;
@@ -68,6 +73,11 @@ class ZoneControl : public Component {
   MasterClimate *master_climate_{nullptr};
   std::vector<ThermostatSilence *> silences_;
   std::optional<ZoneTransfer> transfer_;
+  bool asked_{false};      ///< read_entry() waits for its entry.
+  bool exploring_{false};  ///< The running transfer is read_entry()'s, not the planner's.
+  std::string asked_tag_;
+  std::array<uint16_t, 1> asked_offset_{};
+  std::array<home_io_control::TransferRecipe, 1> asked_recipe_{};
   uint32_t next_step_ms_{0};
   uint32_t started_ms_{0};
   uint32_t failures_{0};

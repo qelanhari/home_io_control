@@ -11,6 +11,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <span>
 #include <variant>
 #include <vector>
 
@@ -20,6 +21,9 @@ namespace home_io_zone_control {
 class ZoneTransfer {
  public:
   explicit ZoneTransfer(Operation operation);
+  /// A read of an entry outside the unit's recipe, to explore its table. The recipe must outlive the transfer.
+  ZoneTransfer(uint16_t offset, std::span<const home_io_control::TransferRecipe, 1> recipe)
+      : operation_{false, offset, {}}, session_(home_io_control::TransferSession(recipe[0], offset, recipe)) {}
 
   /// The next request to send; false once the transfer is over.
   bool next_request(const uint8_t *own, const uint8_t *dst, home_io_control::IoFrame &request);
