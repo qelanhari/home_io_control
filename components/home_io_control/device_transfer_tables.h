@@ -156,8 +156,10 @@ static constexpr uint16_t ZONE_CONTROL_COOLING_ON = 0x01CC;        ///< One byte
 static constexpr uint16_t ZONE_CONTROL_HEATING_TARGET = 0x01E4;    ///< Tenths of a degree.
 static constexpr uint16_t ZONE_CONTROL_COOLING_TARGET = 0x01F5;    ///< Tenths of a degree.
 static constexpr uint16_t ZONE_CONTROL_TABLE_BYTES = 1 + 2 * 16;   ///< The longest answer: a table of temperatures.
-/// The lowest and highest target the unit declares, in its entries 0x0233 and 0x0299.
+/// The lowest and highest target the unit declares for each room, at 0x022E and 0x0294 plus the room for heating,
+/// 0x0261 and 0x02C7 plus the room for cooling.
 static constexpr float ZONE_CONTROL_TARGET_MIN_C = 16.0F;
+static constexpr float ZONE_CONTROL_COOLING_TARGET_MIN_C = 18.0F;
 static constexpr float ZONE_CONTROL_TARGET_MAX_C = 30.0F;
 static constexpr uint16_t ZONE_CONTROL_MODE_MAX = 2;
 /// @}
@@ -392,8 +394,12 @@ static constexpr size_t ZONE_CONTROL_WRITE_COUNT = 1 + 4 * ZONE_CONTROL_ROOMS;
 consteval std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> zone_control_writes() {
   constexpr TransferObject object = {TRANSFER_OBJECT_CLASS_ATLANTIC, TRANSFER_OBJECT_ATLANTIC_WRITE};
   constexpr ValueForm on_off = {.codec = ValueCodec::BINARY};
-  constexpr ValueForm target = {.codec = ValueCodec::TENTHS_S16_BE,
-                                .write_range = ValueRange{ZONE_CONTROL_TARGET_MIN_C, ZONE_CONTROL_TARGET_MAX_C}};
+  constexpr ValueForm heating_target = {
+      .codec = ValueCodec::TENTHS_S16_BE,
+      .write_range = ValueRange{ZONE_CONTROL_TARGET_MIN_C, ZONE_CONTROL_TARGET_MAX_C}};
+  constexpr ValueForm cooling_target = {
+      .codec = ValueCodec::TENTHS_S16_BE,
+      .write_range = ValueRange{ZONE_CONTROL_COOLING_TARGET_MIN_C, ZONE_CONTROL_TARGET_MAX_C}};
   std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> entries{};
   entries[0] = {.object = object,
                 .offset = ZONE_CONTROL_MODE,
@@ -403,8 +409,14 @@ consteval std::array<TransferWriteEntry, ZONE_CONTROL_WRITE_COUNT> zone_control_
   for (uint16_t room = 1; room <= ZONE_CONTROL_ROOMS; room++) {
     for (const uint16_t table : {ZONE_CONTROL_HEATING_ON, ZONE_CONTROL_COOLING_ON})
       entries[next++] = {.object = object, .offset = static_cast<uint16_t>(table + room), .length = 1, .form = on_off};
-    for (const uint16_t table : {ZONE_CONTROL_HEATING_TARGET, ZONE_CONTROL_COOLING_TARGET})
-      entries[next++] = {.object = object, .offset = static_cast<uint16_t>(table + room), .length = 2, .form = target};
+    entries[next++] = {.object = object,
+                       .offset = static_cast<uint16_t>(ZONE_CONTROL_HEATING_TARGET + room),
+                       .length = 2,
+                       .form = heating_target};
+    entries[next++] = {.object = object,
+                       .offset = static_cast<uint16_t>(ZONE_CONTROL_COOLING_TARGET + room),
+                       .length = 2,
+                       .form = cooling_target};
   }
   return entries;
 }

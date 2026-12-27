@@ -226,6 +226,8 @@ TEST(ZonePlanner, OutOfRangeRequestsAreRefused) {
   ZonePlanner planner;
   EXPECT_TRUE(!planner.request(4, Setting::HEATING_TARGET, 159, 0));
   EXPECT_TRUE(!planner.request(4, Setting::HEATING_TARGET, 301, 0));
+  EXPECT_TRUE(!planner.request(4, Setting::COOLING_TARGET, 175, 0)) << "cooling starts at 18.0";
+  EXPECT_TRUE(planner.request(4, Setting::COOLING_TARGET, 180, 0));
   EXPECT_TRUE(!planner.request(4, Setting::HEATING_ON, 2, 0));
   EXPECT_TRUE(!planner.request(0, Setting::HEATING_ON, 1, 0));
   EXPECT_TRUE(!planner.request(9, Setting::HEATING_ON, 1, 0));
@@ -513,5 +515,3 @@ TEST(ZonePlanner, AModeRequestShowsTheSideItGoesTo) {
   run(planner, unit, now, 15000);
   EXPECT_TRUE(!planner.mode_waiting() && !planner.waiting(1) && planner.zone(1).target_dc == 255);
 }
-
-

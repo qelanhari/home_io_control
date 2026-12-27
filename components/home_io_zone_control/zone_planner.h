@@ -23,6 +23,7 @@ namespace home_io_zone_control {
 static constexpr uint8_t ZONE_COUNT = 8;
 static constexpr int16_t TARGET_MIN_DC = 160;  ///< Tenths of a degree, the limits the device declares.
 static constexpr int16_t TARGET_MAX_DC = 300;
+static constexpr int16_t COOLING_TARGET_MIN_DC = 180;  ///< Cooling starts higher than heating.
 
 /// How a read or a write ended, as far as the planner cares.
 enum class Outcome : uint8_t {
@@ -90,7 +91,8 @@ class ZonePlanner {
     if (zone < 1 || zone > ZONE_COUNT)
       return false;
     const size_t slot = index_(zone, setting);
-    if (is_target_(slot) ? value < TARGET_MIN_DC || value > TARGET_MAX_DC : value != 0 && value != 1)
+    const int16_t lowest = setting == Setting::COOLING_TARGET ? COOLING_TARGET_MIN_DC : TARGET_MIN_DC;
+    if (is_target_(slot) ? value < lowest || value > TARGET_MAX_DC : value != 0 && value != 1)
       return false;
     this->ask_(slot, value, now);
     return true;
