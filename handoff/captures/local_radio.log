@@ -1,0 +1,484 @@
+0.000 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+0.484 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+0.585 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+0.687 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+0.694 [I][io_zone:141]: DATA tag=20438000 pos=0 hex=80.00.BE.
+0.694 [I][io_zone:143]: RESULT tag=20438000 op=read offset=01E8 outcome=ok status=01 length=3
+0.772 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+1.269 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+1.382 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+1.467 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+1.476 [I][io_zone:141]: DATA tag=20438001 pos=0 hex=80.00.BE.
+1.476 [I][io_zone:143]: RESULT tag=20438001 op=read offset=01E8 outcome=ok status=01 length=3
+1.489 [W][io_zone:080]: RESULT tag=20438002 op=write offset=01E8 outcome=refused status=FF length=0
+1.542 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+2.036 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+2.134 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+2.233 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+2.250 [I][io_zone:141]: DATA tag=20438003 pos=0 hex=80.00.BE.
+2.250 [I][io_zone:143]: RESULT tag=20438003 op=read offset=01E8 outcome=ok status=01 length=3
+61.761 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=13 preamble=48 age_ms=n/a
+62.242 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+62.341 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+62.441 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=9 preamble=48 age_ms=n/a
+62.454 [I][io_zone:141]: DATA tag=20500000 pos=0 hex=80.00.BE.
+62.454 [I][io_zone:143]: RESULT tag=20500000 op=read offset=01E8 outcome=ok status=01 length=3
+62.506 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+63.030 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+63.118 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+63.223 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+63.225 [I][io_zone:141]: DATA tag=20500001 pos=0 hex=80.00.BE.
+63.231 [I][io_zone:143]: RESULT tag=20500001 op=read offset=01E8 outcome=ok status=01 length=3
+63.289 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=12 preamble=48 age_ms=n/a
+63.402 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+63.495 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+63.519 [I][io_zone:141]: DATA tag=20500002 pos=0 hex=00.C8.
+63.519 [I][io_zone:143]: RESULT tag=20500002 op=write offset=01E8 outcome=ok status=00 length=2
+63.570 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+64.063 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+64.165 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+64.265 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+64.268 [I][io_zone:141]: DATA tag=20500003 pos=0 hex=41.FF.FF.
+64.268 [I][io_zone:143]: RESULT tag=20500003 op=read offset=01E8 outcome=ok status=01 length=3
+64.316 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+64.825 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+64.909 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+65.014 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+65.030 [I][io_zone:141]: DATA tag=20500004 pos=0 hex=40.
+65.030 [I][io_zone:143]: RESULT tag=20500004 op=read offset=01E8 outcome=ok status=01 length=1
+65.080 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+65.576 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+65.679 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+65.781 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+65.781 [I][io_zone:141]: DATA tag=20500005 pos=0 hex=80.00.C8.
+65.781 [I][io_zone:143]: RESULT tag=20500005 op=read offset=01E8 outcome=ok status=01 length=3
+140.578 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=93231 len=15 cmd=0x4B src=4329BE dst=AAAAAA payload=8E 00 AA AA AA 43 29 BE 4B 3D 00 01 80 00 A0 
+140.663 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=93317 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 3D 00 00 
+146.996 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=99648 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 48 01 00 03 
+227.039 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=179683 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+249.923 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=202576 len=15 cmd=0x4B src=4329BE dst=AAAAAA payload=8E 00 AA AA AA 43 29 BE 4B 6D 00 01 81 FF FF 
+254.050 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=206695 len=30 cmd=0x4B src=4329BE dst=AAAAAA payload=9D 00 AA AA AA 43 29 BE 4B 73 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+272.430 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=225083 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+287.251 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=239904 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 2A 01 00 03 
+287.409 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=240062 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 2A 00 00 
+310.069 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=262717 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 4C 00 00 
+346.342 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=298993 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+347.421 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=300074 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 0A 01 00 21 
+360.319 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=312973 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+366.148 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=318802 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+392.080 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=344733 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+393.929 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=346582 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 55 00 00 
+413.096 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=365750 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 73 00 00 
+431.088 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=383740 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+433.101 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=385755 len=27 cmd=0x4B src=4329BE dst=AAAAAA payload=9A 00 AA AA AA 43 29 BE 4B 13 00 01 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 
+448.090 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=400743 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+475.593 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+476.086 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+476.187 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+476.291 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+476.295 [I][io_zone:141]: DATA tag=20500006 pos=0 hex=80.00.C8.
+476.295 [I][io_zone:143]: RESULT tag=20500006 op=read offset=01E8 outcome=ok status=01 length=3
+476.345 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=10 preamble=48 age_ms=n/a
+476.446 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+476.544 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+476.548 [I][io_zone:141]: DATA tag=20500007 pos=0 hex=00.BE.
+476.549 [I][io_zone:143]: RESULT tag=20500007 op=write offset=01E8 outcome=ok status=00 length=2
+476.600 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+477.093 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+477.196 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+477.297 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+477.300 [I][io_zone:141]: DATA tag=20500008 pos=0 hex=41.FF.FF.
+477.300 [I][io_zone:143]: RESULT tag=20500008 op=read offset=01E8 outcome=ok status=01 length=3
+477.347 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+477.844 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+477.942 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+478.045 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+478.048 [I][io_zone:141]: DATA tag=20500009 pos=0 hex=40.
+478.048 [I][io_zone:143]: RESULT tag=20500009 op=read offset=01E8 outcome=ok status=01 length=1
+478.096 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+478.588 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+478.687 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+478.787 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+478.791 [I][io_zone:141]: DATA tag=20500010 pos=0 hex=80.00.BE.
+478.792 [I][io_zone:143]: RESULT tag=20500010 op=read offset=01E8 outcome=ok status=01 length=3
+478.841 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+479.363 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+479.438 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+479.555 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+479.555 [I][io_zone:141]: DATA tag=20500011 pos=0 hex=80.00.BE.
+479.555 [I][io_zone:143]: RESULT tag=20500011 op=read offset=01E8 outcome=ok status=01 length=3
+479.604 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+480.105 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+480.200 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+480.303 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+480.309 [I][io_zone:141]: DATA tag=20500012 pos=0 hex=80.00.
+480.309 [I][io_zone:143]: RESULT tag=20500012 op=read offset=01BF outcome=ok status=01 length=2
+530.936 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+531.425 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+531.526 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+531.626 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+531.635 [I][io_zone:141]: DATA tag=20969000 pos=0 hex=80.00.BE.
+531.635 [I][io_zone:143]: RESULT tag=20969000 op=read offset=01E8 outcome=ok status=01 length=3
+564.704 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+565.214 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+565.315 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+565.414 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+565.418 [I][io_zone:141]: DATA tag=21003000 pos=0 hex=80.00.BE.
+565.418 [I][io_zone:143]: RESULT tag=21003000 op=read offset=01E8 outcome=ok status=01 length=3
+565.466 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+565.960 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+566.088 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+566.164 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+566.174 [I][io_zone:141]: DATA tag=21003001 pos=0 hex=80.00.
+566.185 [I][io_zone:143]: RESULT tag=21003001 op=read offset=01BF outcome=ok status=01 length=2
+566.252 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=11 preamble=48 age_ms=n/a
+566.351 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+566.452 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+566.453 [I][io_zone:141]: DATA tag=21003002 pos=0 hex=00.C8.
+566.457 [I][io_zone:143]: RESULT tag=21003002 op=write offset=01E8 outcome=ok status=00 length=2
+566.514 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=9 preamble=48 age_ms=n/a
+567.003 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+567.109 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+567.201 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+567.207 [I][io_zone:141]: DATA tag=21003003 pos=0 hex=41.FF.FF.
+567.207 [I][io_zone:143]: RESULT tag=21003003 op=read offset=01E8 outcome=ok status=01 length=3
+567.284 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+567.776 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+567.877 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+567.978 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+567.980 [I][io_zone:141]: DATA tag=21003004 pos=0 hex=41.FF.FF.
+567.980 [I][io_zone:143]: RESULT tag=21003004 op=read offset=01E8 outcome=ok status=01 length=3
+568.032 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+568.524 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+568.635 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+568.729 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+568.731 [I][io_zone:141]: DATA tag=21003005 pos=0 hex=40.
+568.734 [I][io_zone:143]: RESULT tag=21003005 op=read offset=01E8 outcome=ok status=01 length=1
+568.790 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+569.284 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+569.385 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+569.488 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+569.491 [I][io_zone:141]: DATA tag=21003006 pos=0 hex=80.00.C8.
+569.491 [I][io_zone:143]: RESULT tag=21003006 op=read offset=01E8 outcome=ok status=01 length=3
+569.549 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=11 preamble=48 age_ms=n/a
+569.639 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+569.740 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+569.749 [I][io_zone:141]: DATA tag=21003007 pos=0 hex=01.
+569.749 [I][io_zone:143]: RESULT tag=21003007 op=write offset=01BF outcome=ok status=00 length=1
+569.802 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+570.295 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+570.396 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+570.497 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+570.500 [I][io_zone:141]: DATA tag=21003008 pos=0 hex=41.FF.FF.
+570.500 [I][io_zone:143]: RESULT tag=21003008 op=read offset=01BF outcome=ok status=01 length=3
+570.547 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+571.041 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+571.141 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+571.243 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+571.249 [I][io_zone:141]: DATA tag=21003009 pos=0 hex=40.
+571.249 [I][io_zone:143]: RESULT tag=21003009 op=read offset=01BF outcome=ok status=01 length=1
+571.331 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+571.827 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=9 preamble=48 age_ms=n/a
+571.936 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+572.028 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+572.041 [I][io_zone:141]: DATA tag=21003010 pos=0 hex=80.01.
+572.044 [I][io_zone:143]: RESULT tag=21003010 op=read offset=01BF outcome=ok status=01 length=2
+572.092 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+572.585 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+572.686 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+572.787 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+572.791 [I][io_zone:141]: DATA tag=21003011 pos=0 hex=80.00.50.
+572.791 [I][io_zone:143]: RESULT tag=21003011 op=read offset=00F4 outcome=ok status=01 length=3
+583.223 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+583.721 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+583.824 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+583.926 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+583.929 [I][io_zone:141]: DATA tag=21021000 pos=0 hex=80.00.C8.
+583.929 [I][io_zone:143]: RESULT tag=21021000 op=read offset=01E8 outcome=ok status=01 length=3
+583.984 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+584.475 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+584.583 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+584.683 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+584.688 [I][io_zone:141]: DATA tag=21021001 pos=0 hex=80.01.
+584.695 [I][io_zone:143]: RESULT tag=21021001 op=read offset=01BF outcome=ok status=01 length=2
+584.742 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+585.242 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+585.338 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+585.440 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+585.449 [I][io_zone:141]: DATA tag=21021002 pos=0 hex=80.00.C8.
+585.452 [I][io_zone:143]: RESULT tag=21021002 op=read offset=00F4 outcome=ok status=01 length=3
+585.500 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+585.994 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+586.096 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+586.207 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+586.208 [I][io_zone:141]: DATA tag=21021003 pos=0 hex=80.01.
+586.213 [I][io_zone:143]: RESULT tag=21021003 op=read offset=01D0 outcome=ok status=01 length=2
+595.709 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+596.208 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+596.330 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+596.429 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+596.433 [I][io_zone:141]: DATA tag=21033000 pos=0 hex=80.00.C8.
+596.439 [I][io_zone:143]: RESULT tag=21033000 op=read offset=01E8 outcome=ok status=01 length=3
+596.499 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=9 preamble=48 age_ms=n/a
+596.978 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+597.079 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+597.182 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+597.189 [I][io_zone:141]: DATA tag=21033001 pos=0 hex=80.01.
+597.189 [I][io_zone:143]: RESULT tag=21033001 op=read offset=01BF outcome=ok status=01 length=2
+597.238 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+597.731 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+597.832 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+597.933 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+597.938 [I][io_zone:141]: DATA tag=21033002 pos=0 hex=80.00.C8.
+597.942 [I][io_zone:143]: RESULT tag=21033002 op=read offset=00F4 outcome=ok status=01 length=3
+597.989 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+598.485 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+598.587 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+598.689 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+598.691 [I][io_zone:141]: DATA tag=21033003 pos=0 hex=80.01.
+598.691 [I][io_zone:143]: RESULT tag=21033003 op=read offset=01D0 outcome=ok status=01 length=2
+608.195 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+608.697 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+608.795 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+608.895 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+608.899 [I][io_zone:141]: DATA tag=21046000 pos=0 hex=80.00.C8.
+608.899 [I][io_zone:143]: RESULT tag=21046000 op=read offset=01E8 outcome=ok status=01 length=3
+608.948 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+609.443 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+609.544 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+609.646 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+609.651 [I][io_zone:141]: DATA tag=21046001 pos=0 hex=80.01.
+609.658 [I][io_zone:143]: RESULT tag=21046001 op=read offset=01BF outcome=ok status=01 length=2
+609.711 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+610.204 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+610.323 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+610.423 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+610.428 [I][io_zone:141]: DATA tag=21046002 pos=0 hex=80.00.C8.
+610.434 [I][io_zone:143]: RESULT tag=21046002 op=read offset=00F4 outcome=ok status=01 length=3
+610.479 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+610.978 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+611.073 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+611.174 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+611.178 [I][io_zone:141]: DATA tag=21046003 pos=0 hex=80.01.
+611.178 [I][io_zone:143]: RESULT tag=21046003 op=read offset=01D0 outcome=ok status=01 length=2
+664.318 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=616969 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 1B 01 00 03 
+666.324 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=618968 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+673.316 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=625969 len=15 cmd=0x4B src=4329BE dst=AAAAAA payload=8E 00 AA AA AA 43 29 BE 4B 2B 00 01 80 00 B4 
+685.312 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=637966 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 40 00 00 
+727.019 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=679673 len=14 cmd=0x4B src=4329BE dst=AAAAAA payload=8D 00 AA AA AA 43 29 BE 4B 02 00 01 80 02 
+728.320 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=680972 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 04 01 00 02 
+755.529 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=708183 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 30 01 00 03 
+756.206 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=708859 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 31 01 00 03 
+758.413 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+758.907 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+759.009 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+759.117 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+759.121 [I][io_zone:141]: DATA tag=21003012 pos=0 hex=80.01.
+759.121 [I][io_zone:143]: RESULT tag=21003012 op=read offset=01BF outcome=ok status=01 length=2
+762.154 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=714807 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 3B 00 00 
+764.594 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=10 preamble=48 age_ms=n/a
+764.598 [I][io_zone:141]: DATA tag=21003013 pos=0 hex=00.
+764.598 [I][io_zone:143]: RESULT tag=21003013 op=write offset=01BF outcome=declined status=06 length=1
+770.143 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+770.632 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+770.733 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+770.850 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+770.852 [I][io_zone:141]: DATA tag=21003014 pos=0 hex=18.
+770.855 [I][io_zone:143]: RESULT tag=21003014 op=read offset=01BF outcome=ok status=01 length=1
+771.356 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=724007 len=12 cmd=0x4B src=4329BE dst=AAAAAA payload=8B 00 AA AA AA 43 29 BE 4B 4A 00 00 
+776.640 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+777.134 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+777.236 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+777.335 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+777.344 [I][io_zone:141]: DATA tag=21003015 pos=0 hex=80.01.
+777.344 [I][io_zone:143]: RESULT tag=21003015 op=read offset=01BF outcome=ok status=01 length=2
+782.799 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=11 preamble=48 age_ms=n/a
+782.899 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+783.000 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+783.002 [I][io_zone:141]: DATA tag=21003016 pos=0 hex=00.
+783.005 [I][io_zone:143]: RESULT tag=21003016 op=write offset=01BF outcome=ok status=00 length=1
+789.041 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+789.534 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+789.634 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+789.736 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+789.738 [I][io_zone:141]: DATA tag=21003017 pos=0 hex=40.
+789.738 [I][io_zone:143]: RESULT tag=21003017 op=read offset=01BF outcome=ok status=01 length=1
+790.178 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=742831 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 68 01 00 03 
+794.970 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+795.462 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+795.573 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+795.662 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+795.666 [I][io_zone:141]: DATA tag=21003018 pos=0 hex=80.00.
+795.666 [I][io_zone:143]: RESULT tag=21003018 op=read offset=01BF outcome=ok status=01 length=2
+801.331 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+801.825 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+801.925 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+802.024 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+802.027 [I][io_zone:141]: DATA tag=21003019 pos=0 hex=18.
+802.030 [I][io_zone:143]: RESULT tag=21003019 op=read offset=01E8 outcome=ok status=01 length=1
+807.154 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+807.648 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+807.752 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+807.850 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+807.852 [I][io_zone:141]: DATA tag=21003020 pos=0 hex=80.00.C8.
+807.852 [I][io_zone:143]: RESULT tag=21003020 op=read offset=01E8 outcome=ok status=01 length=3
+813.323 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=11 preamble=48 age_ms=n/a
+813.323 [I][io_zone:141]: DATA tag=21003021 pos=0 hex=00.BE.
+813.327 [I][io_zone:143]: RESULT tag=21003021 op=write offset=01E8 outcome=declined status=06 length=2
+818.484 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+818.966 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+819.067 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+819.168 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=13 preamble=48 age_ms=n/a
+819.169 [I][io_zone:141]: DATA tag=21003022 pos=0 hex=18.
+819.173 [I][io_zone:143]: RESULT tag=21003022 op=read offset=01E8 outcome=ok status=01 length=1
+819.328 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=771981 len=30 cmd=0x4B src=4329BE dst=AAAAAA payload=9D 00 AA AA AA 43 29 BE 4B 1C 00 05 80 00 00 02 1C 04 92 3B C4 FF FF FF FF 00 00 02 1C 04 
+819.704 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=772355 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+821.406 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=774060 len=25 cmd=0x4B src=4329BE dst=AAAAAA payload=98 00 AA AA AA 43 29 BE 4B 1E 00 01 FF 01 68 05 28 FF FF FF FF FF FF FF FF 
+824.953 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+825.454 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+825.455 [I][io_zone:143]: RESULT tag=21003023 op=read offset=01E8 outcome=declined status=06 length=0
+831.434 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+831.928 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+832.029 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+832.131 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+832.136 [I][io_zone:141]: DATA tag=21003024 pos=0 hex=80.00.C8.
+832.136 [I][io_zone:143]: RESULT tag=21003024 op=read offset=01E8 outcome=ok status=01 length=3
+837.469 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_WRITE_OPEN(0x48) wait_ms=10 preamble=48 age_ms=n/a
+837.572 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+838.071 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+838.397 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+838.399 [I][io_zone:141]: DATA tag=21003025 pos=0 hex=00.BE.
+838.399 [I][io_zone:143]: RESULT tag=21003025 op=write offset=01E8 outcome=ok status=00 length=2
+838.481 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+838.978 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+839.078 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+839.180 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+839.187 [I][io_zone:141]: DATA tag=21003026 pos=0 hex=80.00.C8.
+839.187 [I][io_zone:143]: RESULT tag=21003026 op=read offset=01E8 outcome=ok status=01 length=3
+841.452 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=794105 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+844.942 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+845.442 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+845.546 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+845.640 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+845.647 [I][io_zone:141]: DATA tag=21003027 pos=0 hex=40.
+845.654 [I][io_zone:143]: RESULT tag=21003027 op=read offset=01E8 outcome=ok status=01 length=1
+845.697 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+845.703 [W][io_zone:080]: RESULT tag=21003028 op=read offset=01E8 outcome=busy status=FF length=0
+846.191 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+846.293 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+846.396 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+846.398 [I][io_zone:141]: DATA tag=21283000 pos=0 hex=80.00.C8.
+846.403 [I][io_zone:143]: RESULT tag=21283000 op=read offset=01E8 outcome=ok status=01 length=3
+846.451 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+846.946 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+847.070 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+847.151 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+847.154 [I][io_zone:141]: DATA tag=21283001 pos=0 hex=80.00.
+847.163 [I][io_zone:143]: RESULT tag=21283001 op=read offset=01BF outcome=ok status=01 length=2
+847.210 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+847.704 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+847.710 [W][io_zone:080]: RESULT tag=21003029 op=read offset=01E8 outcome=busy status=FF length=0
+847.808 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+847.911 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+847.915 [I][io_zone:141]: DATA tag=21283002 pos=0 hex=80.00.50.
+847.915 [I][io_zone:143]: RESULT tag=21283002 op=read offset=00F4 outcome=ok status=01 length=3
+849.885 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+850.374 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+850.474 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+850.577 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+850.581 [I][io_zone:141]: DATA tag=21003030 pos=0 hex=80.00.BE.
+850.581 [I][io_zone:143]: RESULT tag=21003030 op=read offset=01E8 outcome=ok status=01 length=3
+850.630 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+851.120 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+851.222 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+851.321 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+851.324 [I][io_zone:141]: DATA tag=21003031 pos=0 hex=80.00.BE.
+851.324 [I][io_zone:143]: RESULT tag=21003031 op=read offset=01E8 outcome=ok status=01 length=3
+851.376 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+851.866 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+851.968 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+852.075 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+852.075 [I][io_zone:141]: DATA tag=21003032 pos=0 hex=81.FF.FF.
+852.079 [I][io_zone:143]: RESULT tag=21003032 op=read offset=01BF outcome=ok status=01 length=3
+852.131 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+852.619 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+852.721 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+852.822 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+852.826 [I][io_zone:141]: DATA tag=21003033 pos=0 hex=80.00.
+852.826 [I][io_zone:143]: RESULT tag=21003033 op=read offset=01BF outcome=ok status=01 length=2
+893.541 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=846187 len=29 cmd=0x4B src=4329BE dst=AAAAAA payload=9C 00 AA AA AA 43 29 BE 4B 5D 00 01 80 00 00 00 00 00 03 03 03 FF FF FF FF FF FF FF FF 
+899.205 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=851852 len=30 cmd=0x4B src=4329BE dst=AAAAAA payload=9D 00 AA AA AA 43 29 BE 4B 65 00 05 80 01 C2 04 1A FF FF FF FF FF FF FF FF 01 C2 05 46 FF 
+900.823 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=853469 len=30 cmd=0x4B src=4329BE dst=AAAAAA payload=9D 00 AA AA AA 43 29 BE 4B 67 00 05 80 01 E0 04 38 FF FF FF FF FF FF FF FF 01 E0 04 38 FF 
+908.685 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=861338 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 73 01 00 03 
+909.398 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+909.884 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+909.987 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+910.105 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+910.109 [I][io_zone:141]: DATA tag=21341000 pos=0 hex=18.
+910.113 [I][io_zone:143]: RESULT tag=21341000 op=read offset=01E8 outcome=ok status=01 length=1
+910.563 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=863184 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 76 01 00 03 
+910.655 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+911.191 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+911.247 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+911.352 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+911.356 [I][io_zone:141]: DATA tag=21341001 pos=0 hex=18.
+911.360 [I][io_zone:143]: RESULT tag=21341001 op=read offset=01E8 outcome=ok status=01 length=1
+917.134 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+917.535 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=870188 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+917.630 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+917.731 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=9 preamble=48 age_ms=n/a
+917.834 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+917.840 [I][io_zone:141]: DATA tag=21341002 pos=0 hex=80.00.
+917.840 [I][io_zone:143]: RESULT tag=21341002 op=read offset=01BF outcome=ok status=01 length=2
+923.328 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+923.823 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+923.829 [I][io_zone:143]: RESULT tag=21341003 op=read offset=00F4 outcome=declined status=06 length=0
+929.152 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+930.051 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=TRANSFER_OPEN(0x46) within 400 ms preamble=48 age_ms=n/a
+930.348 [I][home_io_control.exchange:769]: Try 2 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+930.472 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+930.574 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+930.578 [I][io_zone:141]: DATA tag=21341004 pos=0 hex=80.00.50.
+930.585 [I][io_zone:143]: RESULT tag=21341004 op=read offset=00F4 outcome=ok status=01 length=3
+930.624 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=883277 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+933.964 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=886616 len=13 cmd=0x47 src=4329BE dst=AAAAAA payload=8C 00 AA AA AA 43 29 BE 47 00 00 00 00 
+941.340 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=TRANSFER_OPEN(0x46) within 400 ms preamble=48 age_ms=n/a
+941.636 [I][home_io_control.exchange:769]: Try 2 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+942.128 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+942.625 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+942.946 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+943.048 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+943.055 [I][io_zone:141]: DATA tag=21373000 pos=0 hex=18.
+943.055 [I][io_zone:143]: RESULT tag=21373000 op=read offset=01E8 outcome=ok status=01 length=1
+943.139 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+943.638 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=13 preamble=48 age_ms=n/a
+943.644 [I][io_zone:143]: RESULT tag=21373001 op=read offset=01E8 outcome=declined status=06 length=0
+948.980 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+949.476 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+949.577 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+949.681 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+949.686 [I][io_zone:141]: DATA tag=21373002 pos=0 hex=80.00.BE.
+949.686 [I][io_zone:143]: RESULT tag=21373002 op=read offset=01E8 outcome=ok status=01 length=3
+955.317 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+955.816 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+955.942 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+956.061 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+956.067 [I][io_zone:141]: DATA tag=21373003 pos=0 hex=18.
+956.069 [I][io_zone:143]: RESULT tag=21373003 op=read offset=01BF outcome=ok status=01 length=1
+956.642 [I][home_io_control.exchange:1049]: Try 1 ended: damaged reply for cmd=TRANSFER_OPEN(0x46) after 149 ms preamble=48 age_ms=n/a
+956.939 [I][home_io_control.exchange:769]: Try 2 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+957.430 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+957.544 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+957.634 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+957.638 [I][io_zone:141]: DATA tag=21373004 pos=0 hex=80.00.
+957.643 [I][io_zone:143]: RESULT tag=21373004 op=read offset=01BF outcome=ok status=01 length=2
+963.422 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+963.919 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+964.017 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=9 preamble=48 age_ms=n/a
+964.117 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+964.124 [I][io_zone:141]: DATA tag=21373005 pos=0 hex=18.
+964.127 [I][io_zone:143]: RESULT tag=21373005 op=read offset=01E4 outcome=ok status=01 length=1
+970.057 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=TRANSFER_OPEN(0x46) within 400 ms preamble=48 age_ms=n/a
+970.369 [I][home_io_control.exchange:769]: Try 2 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+970.892 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=9 preamble=48 age_ms=n/a
+970.911 [I][io_zone:143]: RESULT tag=21373006 op=read offset=01E4 outcome=declined status=06 length=0

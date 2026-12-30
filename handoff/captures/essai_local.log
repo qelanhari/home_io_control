@@ -1,0 +1,46 @@
+15:03:23 [1/6] contrôle préalable (Somfy, via HA)
+15:03:23       Somfy : consigne 20.0 °C, mode off, pièce assez chaude
+15:03:23 [2/6] lecture locale de la consigne
+15:03:24       gainable : 19 °C
+15:03:25 [3/6] consigne à 20 °C, sans Somfy
+15:03:25       ÉCRITURE LOCALE consigne 20 °C
+15:03:25          radio : ouverture ÉCRITURE, réponse en 11 ms (essai 1)
+15:03:25          carte : tag=21003002 op=write offset=01E8 outcome=ok status=00 length=2
+15:03:28       relu dans le gainable, ACCEPTÉ
+15:03:28 [4/6] allumage de la zone, sans Somfy
+15:03:28       ÉCRITURE LOCALE marche 01
+15:03:28          radio : ouverture ÉCRITURE, réponse en 11 ms (essai 1)
+15:03:28          carte : tag=21003007 op=write offset=01BF outcome=ok status=00 length=1
+15:03:31       relu dans le gainable, ACCEPTÉ
+15:03:31       consigne ACTIVE du gainable : 8 °C ; regarde l'app et le thermostat (180 s)
+15:03:32       Somfy rapporte : Setting(target=20.0, mode='off')
+15:05:52       Somfy rapporte : Setting(target=20.0, mode='auto')
+15:06:31 [5/6] arrêt de la zone, puis consigne d'origine
+15:06:38       ÉCRITURE LOCALE marche 00
+15:06:43          radio : ouverture ÉCRITURE, réponse en 10 ms (essai 1)
+15:06:43          carte : tag=21003013 op=write offset=01BF outcome=declined status=06 length=1
+remise de 01BF, essai 1 : écriture de 01BF : declined (statut 06)
+15:06:56       ÉCRITURE LOCALE marche 00
+15:07:01          radio : ouverture ÉCRITURE, réponse en 11 ms (essai 1)
+15:07:01          carte : tag=21003016 op=write offset=01BF outcome=ok status=00 length=1
+15:07:14       relu dans le gainable, ACCEPTÉ
+01BF : valeur d'origine 00 en place, vérifié
+15:07:26       ÉCRITURE LOCALE consigne 19 °C
+15:07:32          radio : ouverture ÉCRITURE, réponse en 11 ms (essai 1)
+15:07:32          carte : tag=21003021 op=write offset=01E8 outcome=declined status=06 length=2
+remise de 01E8, essai 1 : écriture de 01E8 : declined (statut 06)
+15:07:51       ÉCRITURE LOCALE consigne 19 °C
+15:07:56          radio : ouverture ÉCRITURE, réponse en 10 ms (essai 1)
+15:07:56          carte : Unparsable first response try=1: 40 bytes did not parse as a frame on 869850000 Hz
+15:07:57          carte : tag=21003025 op=write offset=01E8 outcome=ok status=00 length=2
+15:07:57          carte : io_zone took a long time for an operation (769 ms), max is 730 ms
+remise de 01E8, essai 2 : 01E8 relu 00 c8 au lieu de 00 be (écriture : ok)
+15:08:04          carte : RESULT tag=21003028 op=read offset=01E8 outcome=busy status=FF length=0
+15:08:06          carte : RESULT tag=21003029 op=read offset=01E8 outcome=busy status=FF length=0
+01E8 : valeur d'origine 00 be en place, vérifié
+15:08:11 [6/6] vérification finale : gainable 19 °C, marche 00
+15:09:28          carte : Unparsable first response try=1: 40 bytes did not parse as a frame on 868950000 Hz
+15:09:40          carte : Unparsable first response try=1: 40 bytes did not parse as a frame on 868950000 Hz
+15:09:55          carte : Unparsable first response try=1: 40 bytes did not parse as a frame on 869850000 Hz
+15:10:08          carte : Unparsable first response try=1: 40 bytes did not parse as a frame on 868250000 Hz
+15:10:11       Somfy : Setting(target=20.0, mode='off') ; ESSAI TERMINÉ

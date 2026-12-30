@@ -1,0 +1,153 @@
+0.000 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+0.493 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+0.610 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=17 preamble=48 age_ms=n/a
+0.705 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+1.215 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+1.511 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+1.514 [D][home_io_zone_control:141]: read 0189: ok, status 01
+2.512 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=21981 len=18 cmd=0x48 src=4E5C04 dst=4329BE payload=51 00 43 29 BE 4E 5C 04 48 00 0C 00 10 01 01 9F 00 08 
+2.524 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=21995 len=13 cmd=0x49 src=4329BE dst=4E5C04 payload=8C 00 4E 5C 04 43 29 BE 49 21 00 00 08 
+2.543 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=22013 len=20 cmd=0x4A src=4E5C04 dst=4329BE payload=53 00 43 29 BE 4E 5C 04 4A 21 00 01 02 01 06 1E 00 02 08 99 
+2.554 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=22025 len=12 cmd=0x4B src=4329BE dst=4E5C04 payload=8B 00 4E 5C 04 43 29 BE 4B 21 00 01 
+2.572 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=22042 len=12 cmd=0x4A src=4E5C04 dst=4329BE payload=4B 00 43 29 BE 4E 5C 04 4A 21 00 00 
+2.584 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=22055 len=12 cmd=0x4B src=4329BE dst=4E5C04 payload=8B 00 4E 5C 04 43 29 BE 4B 21 00 00 
+4.052 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+4.547 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+5.040 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+5.336 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+5.436 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+5.440 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+5.777 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+6.271 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+6.376 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+6.481 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+6.583 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+6.584 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+7.316 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=TRANSFER_OPEN(0x46) within 400 ms preamble=48 age_ms=n/a
+7.611 [I][home_io_control.exchange:769]: Try 2 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+8.103 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+8.209 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+8.316 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+8.414 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+8.417 [D][home_io_zone_control:141]: read 0189: ok, status 01
+11.125 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868950000 ts=30594 len=18 cmd=0x48 src=9C8167 dst=4329BE payload=51 00 43 29 BE 9C 81 67 48 00 0C 00 10 01 01 9F 00 08 
+11.302 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30771 len=18 cmd=0x48 src=9C8167 dst=4329BE payload=51 00 43 29 BE 9C 81 67 48 00 0C 00 10 01 01 9F 00 08 
+11.313 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30783 len=13 cmd=0x49 src=4329BE dst=9C8167 payload=8C 00 9C 81 67 43 29 BE 49 25 00 00 08 
+11.333 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30803 len=20 cmd=0x4A src=9C8167 dst=4329BE payload=53 00 43 29 BE 9C 81 67 4A 25 00 01 02 01 06 21 00 02 08 55 
+11.362 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30814 len=12 cmd=0x4B src=4329BE dst=9C8167 payload=8B 00 9C 81 67 43 29 BE 4B 25 00 01 
+11.365 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30833 len=12 cmd=0x4A src=9C8167 dst=4329BE payload=4B 00 43 29 BE 9C 81 67 4A 25 00 00 
+11.373 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=30842 len=12 cmd=0x4B src=4329BE dst=9C8167 payload=8B 00 9C 81 67 43 29 BE 4B 25 00 00 
+12.691 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+13.183 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+13.288 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+13.414 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+13.417 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+13.732 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+14.223 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+14.327 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+14.439 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+14.532 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+14.534 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+14.873 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+15.367 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=8 preamble=48 age_ms=n/a
+15.469 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+15.573 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+15.691 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+15.694 [D][home_io_zone_control:141]: read 0189: ok, status 01
+17.235 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=36705 len=18 cmd=0x48 src=C8FFC7 dst=4329BE payload=51 00 43 29 BE C8 FF C7 48 00 0C 00 10 01 01 9F 00 08 
+17.250 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=36721 len=13 cmd=0x49 src=4329BE dst=C8FFC7 payload=8C 00 C8 FF C7 43 29 BE 49 29 00 00 08 
+17.266 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=36736 len=20 cmd=0x4A src=C8FFC7 dst=4329BE payload=53 00 43 29 BE C8 FF C7 4A 29 00 01 02 01 06 1B 00 02 09 10 
+17.292 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=36763 len=12 cmd=0x4A src=C8FFC7 dst=4329BE payload=4B 00 43 29 BE C8 FF C7 4A 29 00 00 
+17.304 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=36774 len=12 cmd=0x4B src=4329BE dst=C8FFC7 payload=8B 00 C8 FF C7 43 29 BE 4B 29 00 00 
+18.776 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+19.274 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+19.374 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+19.478 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+19.481 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+19.821 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+20.311 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+20.415 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+20.518 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+20.619 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+20.623 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+20.961 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+21.453 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+21.559 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+21.661 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+21.761 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+21.765 [D][home_io_zone_control:141]: read 0189: ok, status 01
+49.522 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+50.016 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+50.121 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+50.220 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+50.224 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+50.294 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69763 len=18 cmd=0x48 src=40E309 dst=4329BE payload=51 00 43 29 BE 40 E3 09 48 00 0C 00 10 01 01 9F 00 08 
+50.307 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69777 len=13 cmd=0x49 src=4329BE dst=40E309 payload=8C 00 40 E3 09 43 29 BE 49 2E 00 00 08 
+50.328 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69795 len=20 cmd=0x4A src=40E309 dst=4329BE payload=53 00 43 29 BE 40 E3 09 4A 2E 00 01 02 01 06 27 00 02 08 6E 
+50.336 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69806 len=12 cmd=0x4B src=4329BE dst=40E309 payload=8B 00 40 E3 09 43 29 BE 4B 2E 00 01 
+50.359 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69824 len=12 cmd=0x4A src=40E309 dst=4329BE payload=4B 00 43 29 BE 40 E3 09 4A 2E 00 00 
+50.383 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=69836 len=12 cmd=0x4B src=4329BE dst=40E309 payload=8B 00 40 E3 09 43 29 BE 4B 2E 00 00 
+50.675 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+51.154 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+51.255 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+51.357 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+51.363 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+51.825 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+52.295 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+52.788 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+53.088 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=18 preamble=48 age_ms=n/a
+54.082 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+54.183 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=12 preamble=48 age_ms=n/a
+54.184 [D][home_io_zone_control:141]: read 0189: ok, status 01
+54.527 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+55.016 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+55.121 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+55.612 [I][home_io_control.exchange:1055]: Try 1 ended: no first response for cmd=UNKNOWN4A_REQ(0x4A) within 400 ms preamble=48 age_ms=n/a
+55.910 [I][home_io_control.exchange:769]: Try 2 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+55.926 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+56.097 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=75564 len=18 cmd=0x48 src=0165A5 dst=4329BE payload=51 00 43 29 BE 01 65 A5 48 00 0C 00 10 01 01 9F 00 08 
+56.119 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=75580 len=13 cmd=0x49 src=4329BE dst=0165A5 payload=8C 00 01 65 A5 43 29 BE 49 32 00 00 08 
+56.127 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=75595 len=20 cmd=0x4A src=0165A5 dst=4329BE payload=53 00 43 29 BE 01 65 A5 4A 32 00 01 02 01 06 24 00 02 09 3B 
+56.170 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=75638 len=12 cmd=0x4B src=4329BE dst=0165A5 payload=8B 00 01 65 A5 43 29 BE 4B 32 00 01 
+56.245 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+56.335 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=75800 len=12 cmd=0x4A src=0165A5 dst=4329BE payload=4B 00 43 29 BE 01 65 A5 4A 32 00 00 
+56.344 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=869850000 ts=75813 len=12 cmd=0x4B src=4329BE dst=0165A5 payload=8B 00 01 65 A5 43 29 BE 4B 32 00 00 
+56.741 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+56.845 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=13 preamble=48 age_ms=n/a
+56.951 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+57.050 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+57.053 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+57.649 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+58.152 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=13 preamble=48 age_ms=n/a
+58.252 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+58.350 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+58.372 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+58.697 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+59.229 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+59.339 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+59.438 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+59.538 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+59.542 [D][home_io_zone_control:141]: read 0189: ok, status 01
+60.825 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80295 len=18 cmd=0x48 src=4E5C04 dst=4329BE payload=51 00 43 29 BE 4E 5C 04 48 00 0C 00 10 01 01 9F 00 08 
+60.838 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80309 len=13 cmd=0x49 src=4329BE dst=4E5C04 payload=8C 00 4E 5C 04 43 29 BE 49 36 00 00 08 
+60.856 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80327 len=20 cmd=0x4A src=4E5C04 dst=4329BE payload=53 00 43 29 BE 4E 5C 04 4A 36 00 01 02 01 06 1E 00 02 08 9B 
+60.869 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80340 len=12 cmd=0x4B src=4329BE dst=4E5C04 payload=8B 00 4E 5C 04 43 29 BE 4B 36 00 01 
+60.885 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80356 len=12 cmd=0x4A src=4E5C04 dst=4329BE payload=4B 00 43 29 BE 4E 5C 04 4A 36 00 00 
+60.929 [D][io_capture:132]: chip=sx1262 phase=component stage=parse_ok freq=868250000 ts=80369 len=12 cmd=0x4B src=4329BE dst=4E5C04 payload=8B 00 4E 5C 04 43 29 BE 4B 36 00 00 
+62.370 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+62.875 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=12 preamble=48 age_ms=n/a
+62.967 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+63.067 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+63.070 [D][home_io_zone_control:141]: read 01BB: ok, status 01
+63.409 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+63.902 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=11 preamble=48 age_ms=n/a
+64.007 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+64.112 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=14 preamble=48 age_ms=n/a
+64.226 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=10 preamble=48 age_ms=n/a
+64.229 [D][home_io_zone_control:141]: read 01E4: ok, status 01
+64.564 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+65.056 [I][home_io_control.exchange:769]: Try 1 answered: cmd=TRANSFER_OPEN(0x46) wait_ms=10 preamble=48 age_ms=n/a
+65.159 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=16 preamble=48 age_ms=n/a
+65.265 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=15 preamble=48 age_ms=n/a
+65.365 [I][home_io_control.exchange:769]: Try 1 answered: cmd=UNKNOWN4A_REQ(0x4A) wait_ms=11 preamble=48 age_ms=n/a
+65.368 [D][home_io_zone_control:141]: read 0189: ok, status 01
